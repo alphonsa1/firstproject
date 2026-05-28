@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category }} - Royal Jewels{% endblock %}
+
+{% block content %}
+<section class="category-section">
+    <div class="container">
+        <div class="category-header">
+            <h1>{{ category }}</h1>
+            <p>Discover our exquisite collection of {{ category.lower() }}</p>
+        </div>
+        
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">{{ product.category }}</span>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description[:100] }}...</p>
+                    <div class="product-details">
+                        <p><strong>Material:</strong> {{ product.material }}</p>
+                        <p><strong>Weight:</strong> {{ product.weight }}</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">{{ format_currency(product.price) }}</span>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-view">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-products">
+            <p>No products found in this category.</p>
+            <a href="{{ url_for('index') }}" class="btn-view-all">Back to Home</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Royal Jewels - Premium Indian Jewellery{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>💎 Royal Jewels</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('category_page', category='Rings') }}">Rings</a></li>
+                    <li><a href="{{ url_for('category_page', category='Necklaces') }}">Necklaces</a></li>
+                    <li><a href="{{ url_for('category_page', category='Earrings') }}">Earrings</a></li>
+                    <li><a href="{{ url_for('category_page', category='Bracelets') }}">Bracelets</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Royal Jewels</h3>
+                <p>Premium Indian jewellery crafted with love and tradition</p>
+            </div>
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="{{ url_for('category_page', category='Rings') }}">Rings</a></li>
+                    <li><a href="{{ url_for('category_page', category='Necklaces') }}">Necklaces</a></li>
+                    <li><a href="{{ url_for('category_page', category='Earrings') }}">Earrings</a></li>
+                    <li><a href="{{ url_for('category_page', category='Bracelets') }}">Bracelets</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@royaljewels.com</p>
+                <p>Phone: +91 1234567890</p>
+                <p>Address: Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Royal Jewels. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

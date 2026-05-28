@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Royal Jewels{% endblock %}
+
+{% block content %}
+<section class="product-detail-section">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a> / 
+            <a href="{{ url_for('category_page', category=product.category) }}">{{ product.category }}</a> / 
+            <span>{{ product.name }}</span>
+        </div>
+        
+        <div class="product-detail-container">
+            <div class="product-image-large">
+                <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+            </div>
+            
+            <div class="product-detail-info">
+                <span class="product-category-badge">{{ product.category }}</span>
+                <h1 class="product-title">{{ product.name }}</h1>
+                <p class="product-price-large">{{ format_currency(product.price) }}</p>
+                
+                <div class="product-specifications">
+                    <h3>Specifications</h3>
+                    <table class="spec-table">
+                        <tr>
+                            <td><strong>Material:</strong></td>
+                            <td>{{ product.material }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weight:</strong></td>
+                            <td>{{ product.weight }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Category:</strong></td>
+                            <td>{{ product.category }}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="product-description-full">
+                    <h3>Description</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+                
+                <div class="product-actions">
+                    <button class="btn-primary">Add to Cart</button>
+                    <button class="btn-secondary">Add to Wishlist</button>
+                </div>
+                
+                <div class="product-benefits">
+                    <h3>Benefits</h3>
+                    <ul>
+                        <li>✓ Authenticity Certificate Included</li>
+                        <li>✓ Lifetime Warranty</li>
+                        <li>✓ Free Insured Shipping</li>
+                        <li>✓ 30-Day Return Policy</li>
+                        <li>✓ Professional Cleaning Service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="related-products">
+            <h2>You May Also Like</h2>
+            <p>Explore more {{ product.category }} from our collection</p>
+            <a href="{{ url_for('category_page', category=product.category) }}" class="btn-view-all">View All {{ product.category }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
